@@ -1,3 +1,5 @@
+"""Запуск DesignFlow и локальная документация Swagger."""
+
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -6,18 +8,26 @@ from fastapi import FastAPI
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
 from .config import ROOT, SECRET, SECURE
 from .db import Base, engine
 from .routers import api, pages, users
+from .seed import initialize_demo
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    
+    """Подготовить таблицы и примеры до приёма запросов."""
     Base.metadata.create_all(engine)
-    yield
-    engine.dispose()
+    try:
+        with Session(engine) as db, db.begin():
+            initialize_demo(db)
+        yield
+    finally:
+        engine.dispose()
 
 
 app = FastAPI(title="DesignFlow", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -32,6 +42,7 @@ app.mount(
 
 @app.get("/docs", include_in_schema=False)
 def docs():
+    """Дополнить стандартную страницу Swagger ссылкой возврата."""
     swagger = get_swagger_ui_html(
         openapi_url="/openapi.json",
         title="DesignFlow API",
@@ -67,8 +78,9 @@ def docs():
     """
     html = swagger.body.decode("utf-8")
     return HTMLResponse(
-        html.replace("</head>", styles + "</head>", 1)
-        .replace("<body>", "<body>" + toolbar, 1)
+        html.replace("</head>", styles + "</head>", 1).replace(
+            "<body>", "<body>" + toolbar, 1
+        )
     )
 
 

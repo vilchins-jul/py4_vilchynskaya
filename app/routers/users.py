@@ -1,3 +1,5 @@
+"""Регистрация и управление сессией."""
+
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 from pydantic import ValidationError
@@ -15,18 +17,21 @@ router = APIRouter(include_in_schema=False)
 @router.get("/login")
 @router.get("/register")
 def form(request: Request):
+    """Показать форму входа или регистрации."""
     return render(request, "account", register=request.url.path == "/register")
 
 
 @router.post("/login")
 @router.post("/register")
 async def submit(request: Request, db: DB):
+    """Проверить данные и начать новую сессию после регистрации или входа."""
     data = await request.form()
     check(request, data.get("csrf"))
     register = request.url.path == "/register"
     name = data.get("username", "").strip()
 
     def error(reason):
+        """Вернуть форму с именем пользователя без введённого пароля."""
         return render(
             request, "account", 422, register=register, username=name, error=reason
         )
@@ -57,6 +62,7 @@ async def submit(request: Request, db: DB):
 
 @router.post("/logout")
 async def logout(request: Request, user: Account):
+    """Завершить сессию после проверки CSRF-токена."""
     check(request, (await request.form()).get("csrf"))
     request.session.clear()
     return RedirectResponse("/login", 303)

@@ -1,3 +1,5 @@
+"""Проверка учётных данных и хеширование паролей Argon2."""
+
 from pwdlib import PasswordHash
 from pydantic import BaseModel, Field, SecretStr
 

@@ -1,3 +1,5 @@
+"""Проверка данных на входе в формы и API."""
+
 from datetime import date
 from typing import Annotated, Literal
 
@@ -35,7 +37,7 @@ class TaskInput(WorkInput):
 
 
 def patch_schema(schema):
-    # Пропущенные поля не попадут в model_dump(exclude_unset=True).
+    """Сделать поля необязательными для PATCH, сохранив ограничения их типов."""
     return create_model(
         schema.__name__ + "Patch",
         __base__=Input,

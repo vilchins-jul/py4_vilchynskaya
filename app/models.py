@@ -1,3 +1,5 @@
+"""Таблицы SQLite и правила удаления связанных записей."""
+
 from datetime import date, datetime
 
 from sqlalchemy import ForeignKey, func

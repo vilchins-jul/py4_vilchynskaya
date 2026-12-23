@@ -20,9 +20,11 @@ def test_guest(guest):
 def test_account(guest):
     data = signup(guest)
     with engine.connect() as conn:
-        assert conn.scalar(text("select password_hash from users")).startswith(
-            "$argon2"
+        password_hash = conn.scalar(
+            text("SELECT password_hash FROM users WHERE username = :name"),
+            {"name": data["username"]},
         )
+        assert password_hash.startswith("$argon2")
     token = guest.headers["X-CSRF-Token"]
     assert guest.post("/logout").status_code == 403
     assert guest.post("/logout", data={"csrf": token}).url.path == "/login"

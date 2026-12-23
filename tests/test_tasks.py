@@ -1,5 +1,7 @@
+from datetime import date, timedelta
+
 import pytest
-from conftest import signup
+from conftest import create, empty_account
 
 
 @pytest.mark.parametrize(
@@ -27,29 +29,25 @@ def test_validation(client):
 
 
 def test_isolation(client):
-    ids = {
-        kind: client.get("/api/" + kind).json()[0]["id"]
-        for kind in ("projects", "clients", "tasks")
-    }
-    signup(client, "second")
-    for kind, key in ids.items():
+    customer = create(client, "clients", name="First client")
+    project = create(client, "projects", name="Brand", client_id=customer)
+    task = create(client, "tasks", title="Sketch", project_id=project)
+
+    empty_account(client, "second")
+    for kind, key in [("clients", customer), ("projects", project), ("tasks", task)]:
         url = f"/api/{kind}/{key}"
         assert client.get(url).status_code == 404
         assert client.patch(url, json={}).status_code == 404
         assert client.delete(url + "?confirm=true").status_code == 404
         assert client.get(f"/{kind}/{key}/edit").status_code == 404
-    for kind, body in [
-        ("projects", dict(name="Test", client_id=ids["clients"])),
-        ("tasks", dict(title="Test", project_id=ids["projects"])),
+    for kind, fields, foreign_link in [
+        ("projects", {"name": "Own project"}, {"client_id": customer}),
+        ("tasks", {"title": "Own task"}, {"project_id": project}),
     ]:
-        root = "/api/" + kind
-        assert client.post(root, json=body).status_code == 404
-        assert (
-            client.patch(
-                root + "/" + str(client.get(root).json()[0]["id"]), json=body
-            ).status_code
-            == 404
-        )
+        root = f"/api/{kind}"
+        own_id = create(client, kind, **fields)
+        assert client.post(root, json=fields | foreign_link).status_code == 404
+        assert client.patch(f"{root}/{own_id}", json=foreign_link).status_code == 404
 
 
 @pytest.mark.parametrize(
@@ -61,7 +59,8 @@ def test_forms(client, kind, field):
     assert client.get(root + "/form/new").status_code == 200
     data = {"csrf": token, field: "Test item"}
     assert client.post(root + "/save", data=data).status_code == 200
-    key = client.get("/api" + root).json()[0]["id"]
+    rows = client.get("/api" + root).json()
+    key = next(row["id"] for row in rows if row[field] == data[field])
     assert "Test item" in client.get(f"{root}/{key}/edit").text
     data[field] = "Updated"
     assert "Updated" in client.post(f"{root}/save?id={key}", data=data).text
@@ -76,13 +75,41 @@ def test_forms(client, kind, field):
 
 
 def test_pages(client):
-    for url in ["/", "/analytics", "/projects/1", "/projects", "/tasks", "/clients"]:
+    project = create(client, "projects", name="Poster")
+    for url in [
+        "/",
+        "/analytics",
+        f"/projects/{project}",
+        "/projects",
+        "/tasks",
+        "/clients",
+    ]:
         assert client.get(url).status_code == 200
-    html = client.get(
-        "/tasks?q=sketch&status=in_progress&priority=high&project_id=1"
-    ).text
-    assert "Sketch wordmark" in html and "Prepare brand guide" not in html
-    assert "22%" in client.get("/analytics").text
+def test_task_filters(client):
+    project = create(client, "projects", name="Website")
+    filters = {"project_id": project, "status": "in_progress", "priority": "high"}
+    create(client, "tasks", title="Sketch layout", **filters)
+    for title, changes in [
+        ("Sketch cover", {"project_id": None}),
+        ("Sketch logo", {"status": "done"}),
+        ("Sketch menu", {"priority": "low"}),
+        ("Print layout", {}),
+    ]:
+        create(client, "tasks", title=title, **(filters | changes))
+
+    html = client.get("/tasks", params={"q": "sketch", **filters}).text
+    assert "Sketch layout" in html
+    for excluded in ("Sketch cover", "Sketch logo", "Sketch menu", "Print layout"):
+        assert excluded not in html
+
+
+def test_progress_and_deadlines(client):
+    today = date.today()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    create(client, "tasks", title="Late", deadline=yesterday)
+    create(client, "tasks", title="Finished", deadline=yesterday, status="done")
+    create(client, "tasks", title="Today", deadline=today.isoformat())
+    assert "33%" in client.get("/analytics").text
     assert "Overdue · 1" in client.get("/").text
 
 

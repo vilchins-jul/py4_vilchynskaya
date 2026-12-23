@@ -1,3 +1,5 @@
+"""HTML-страницы личного кабинета."""
+
 from collections import Counter
 from datetime import date
 from typing import Literal
@@ -16,7 +18,9 @@ statuses = ("todo", "in_progress", "done")
 
 
 def workspace(db, user):
+    """Собрать записи владельца и статистику для шаблонов."""
     data = {name: records(db, model, user.id) for name, (model, _) in RESOURCES.items()}
+    today = date.today()
     tasks = data["tasks"]
     counts = Counter(t.status for t in tasks)
     pending = sorted(
@@ -25,20 +29,20 @@ def workspace(db, user):
     )
 
     def progress(items):
-        return (
-            round(100 * sum(t.status == "done" for t in items) / len(items))
-            if items
-            else 0
-        )
+        """Рассчитать процент выполненных задач без хранения в базе."""
+        if not items:
+            return 0
+        completed = sum(task.status == "done" for task in items)
+        return round(100 * completed / len(items))
 
     return dict(
         **data,
         counts=counts,
         progress=progress,
         statuses=statuses,
-        today=date.today(),
-        late=[t for t in pending if t.deadline < date.today()],
-        upcoming=[t for t in pending if t.deadline >= date.today()][:5],
+        today=today,
+        late=[t for t in pending if t.deadline < today],
+        upcoming=[t for t in pending if t.deadline >= today][:5],
         project_names={p.id: p.name for p in data["projects"]},
         client_names={c.id: c.name for c in data["clients"]},
     )
@@ -58,6 +62,7 @@ def index(
     priority: str = "",
     project_id: str = "",
 ):
+    """Отфильтровать данные для выбранного раздела."""
     page = request.url.path.strip("/") or "dashboard"
     data = workspace(db, user)
     if page == "tasks":
@@ -78,6 +83,7 @@ def index(
 
 @router.get("/projects/{id}")
 def detail(id: int, request: Request, db: DB, user: Account):
+    """Показать проект после проверки прав доступа."""
     project = owned(db, Project, user.id, id)
     return render(
         request,
@@ -90,6 +96,7 @@ def detail(id: int, request: Request, db: DB, user: Account):
 
 
 def editor(request, db, user, kind, values, key=None, error=None):
+    """Заполнить форму значениями записи или данными неудачной отправки."""
     return render(
         request,
         "editor",
@@ -107,6 +114,7 @@ def editor(request, db, user, kind, values, key=None, error=None):
 def new(
     kind: Kind, request: Request, db: DB, user: Account, project_id: int | None = None
 ):
+    """Открыть форму создания с начальными значениями."""
     return editor(
         request, db, user, kind, {"project_id": project_id, "priority": "medium"}
     )
@@ -114,6 +122,7 @@ def new(
 
 @router.get("/{kind}/{id}/edit")
 def edit(kind: Kind, id: int, request: Request, db: DB, user: Account):
+    """Загрузить запись текущего пользователя для редактирования."""
     row = owned(db, RESOURCES[kind][0], user.id, id)
     return editor(request, db, user, kind, row, id)
 
@@ -122,6 +131,7 @@ def edit(kind: Kind, id: int, request: Request, db: DB, user: Account):
 async def submit(
     kind: Kind, request: Request, db: DB, user: Account, id: int | None = None
 ):
+    """Проверить форму и после сохранения перенаправить на список."""
     values = dict(await request.form())
     check(request, values.pop("csrf", None))
     model, schema = RESOURCES[kind]
@@ -129,7 +139,8 @@ async def submit(
         if values.get(field) == "":
             values[field] = None
     try:
-        save(db, model, user.id, schema.model_validate(values).model_dump(), id)
+        validated = schema.model_validate(values)
+        save(db, model, user.id, validated.model_dump(), id)
     except ValidationError as exc:
         issue = exc.errors()[0]
         return editor(
@@ -140,6 +151,7 @@ async def submit(
 
 @router.post("/{kind}/{id}/delete")
 async def delete(kind: Kind, id: int, request: Request, db: DB, user: Account):
+    """Проверить подтверждение удаления и вернуться к списку."""
     form = await request.form()
     check(request, form.get("csrf"))
     remove(db, RESOURCES[kind][0], user.id, id, form.get("confirm") == "yes")
