@@ -7,12 +7,6 @@
 **Уровень:** отлично<br>
 **Приложение** — https://designflow-vilchynskaya.onrender.com/<br>
 **Репозиторий** — https://github.com/vilchins-jul/py4_vilchynskaya<br>
-**Автор** — Юлия Вильчинская<br>
-**Группа** — КМиСА<br>
-**Тема** — трекер задач для фриланс-дизайнеров<br>
-**Уровень:** отлично<br>
-**Приложение** — https://designflow-vilchynskaya.onrender.com/<br>
-**Репозиторий** — https://github.com/vilchins-jul/py4_vilchynskaya<br>
 
 ## Запуск на своём компьютере
 
