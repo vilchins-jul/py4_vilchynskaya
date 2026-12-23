@@ -1,0 +1,16 @@
+@font-face {
+ font-family:Manrope;
+ src:url('../fonts/manrope.ttf') format('truetype');
+ font-weight:200 800;
+ font-display:swap;
+}
+:root {
+ --bg:#d8ded7; --paper:#fff; --canvas:#f3f5f2; --ink:#212221; --muted:#626861; --line:#e4e8e2;
+ --accent:#212221; --tint:#ebe6ff; --mint:#a4f5a8; --green:#24562d;
+ --gray:#edf0eb; --todo:#bdc6ba; --working:#b09ffa; --done:#212221; --red:#aa3741;
+ --font:Manrope,system-ui,sans-serif; --small:.81rem; --normal:.92rem; --mid:1.13rem; --big:2.1rem;
+ --xs:.35rem; --s:.7rem; --m:1rem; --l:1.5rem; --xl:clamp(1rem,3vw,3rem);
+ --radius:1.35rem; --corner:.85rem; --pill:5rem; --border:1px solid var(--line); --focus:3px solid #735ccf;
+ --shadow:0 12px 64px #26362914; --side:13.6rem; --wide:94rem; --card:21rem;
+ --graph:10rem; --bar:.55rem; --account:26rem; --gap:.8rem;
+}

@@ -1,0 +1,110 @@
+.account{width:min(100%,var(--account));margin:auto;box-shadow:var(--shadow);padding:var(--xl)}
+.account strong{margin-bottom:var(--l)}
+.account h1{margin:0}
+.account a{text-align:center}
+.stats a{display:grid;gap:var(--xs);font-size:1rem}
+.stats a:first-child{background:var(--ink);color:var(--paper)}
+.stats a:first-child small{color:var(--mint)}
+.stats a:nth-child(2){background:var(--mint)}
+.stats a:nth-child(3){background:var(--working)}
+.stats a div{display:flex;justify-content:space-between;align-items:center;gap:.2rem;letter-spacing:-.04em}
+.stats a span{border:1px solid currentColor;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;flex:none}
+.stats a:first-child span{background:var(--paper);color:var(--ink)}
+.stats .icon,.split .icon{width:1rem}
+.stats a:hover{text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.stats b{font-size:2.85rem;font-weight:600;letter-spacing:-.06em;line-height:1.2}
+.stats small{color:inherit;font-weight:500;font-size:.77rem}
+.filters{margin-bottom:var(--l)}
+.task,.project{padding:var(--m) 0;border-top:var(--border);gap:var(--s)}
+.task:last-child,.project:last-child{padding-bottom:0}
+.task div{flex:1;min-width:min(100%,var(--graph))}
+.task a{font-weight:700}
+.task small,.project small{margin-top:.18rem}
+.task time{min-width:5.7rem;text-align:right;font-size:.75rem}
+.split{margin-bottom:var(--m)}
+.split a{font-size:var(--small)}
+.project div{flex:1}
+.project .avatar{border-radius:var(--corner)}
+.project:nth-child(3n) .avatar{background:var(--mint)}
+.project:nth-child(3n+1) .avatar{background:var(--ink);color:var(--paper)}
+.chart{background:var(--paper)}
+.gauge{width:min(100%,17rem);display:block;margin:auto}
+.gauge .running{stroke:var(--working)}
+.gauge .complete{stroke:var(--mint)}
+.gauge text{font-size:2.35rem;fill:var(--ink);font-weight:650;letter-spacing:-.06em}
+.gauge .caption{font-size:.7rem;font-weight:500;letter-spacing:0}
+.legend{justify-content:center;flex-wrap:wrap;font-size:.74rem;margin-top:var(--m)}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.3rem}
+.legend .done{background:var(--mint)}
+.legend .in_progress{background:var(--working)}
+.legend .todo{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 3px)}
+@media(max-width:600px){
+ .stats a{font-size:.81rem;padding:var(--s)}
+ .stats a span{width:1.4rem;height:1.4rem}
+ .stats b{font-size:2.2rem}
+ .stats small{font-size:.68rem}
+ .task div{min-width:100%}
+ .task time{margin-left:auto}
+ .legend{gap:var(--xs)}
+}
+
+.filters select {
+  -webkit-appearance:none;
+  appearance:none;
+  padding-inline:var(--m) calc(var(--m) + 1.6rem);
+  background:var(--paper) url('../images/chevron.svg') no-repeat right var(--m) center / .75rem auto;
+  cursor:pointer;
+}
+@media (forced-colors:active) {
+  .filters select {appearance:auto;background-image:none}
+}
+.project-card > .badge {display:inline-flex;margin-bottom:var(--m)}
+.client-head,.client-projects h3,.client-projects a {
+  display:flex;
+  align-items:center;
+  gap:var(--s);
+}
+.client-head h2,.client-projects a span {flex:1;min-width:0;margin:0}
+.edit-link {
+  display:inline-flex; align-items:center; background:var(--paper); white-space:nowrap;
+  font-size:var(--small);
+  border:var(--border);
+  border-radius:var(--pill);
+  padding:var(--xs) var(--s);
+}
+.edit-link:hover {background:var(--mint);text-decoration:none}
+.client-card:nth-child(even) .avatar {background:var(--mint)}
+.client-card dl {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:var(--xs) var(--m);
+  margin:var(--l) 0;
+  font-size:var(--small);
+}
+.client-card dt {color:var(--muted)}
+.client-card dd {margin:0;font-weight:600}
+.client-projects {padding:var(--m);background:var(--canvas);border-radius:var(--radius)}
+.client-projects h3 {margin:0 0 var(--s);font-size:var(--normal);gap:var(--xs)}
+.client-projects h3 span {
+  background:var(--tint);
+  border-radius:var(--pill);
+  padding:.08rem .5rem;
+  font-size:var(--small);
+}
+.client-projects a {
+  background:var(--paper);
+  padding:var(--s);
+  border-radius:var(--corner);
+  font-size:var(--small);
+}
+.client-projects a + a {margin-top:var(--xs)}
+.client-projects a:hover {background:var(--mint);text-decoration:none}
+.client-projects .icon {width:var(--m)}
+.project-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--m);
+  margin-bottom:var(--m);
+}

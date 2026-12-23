@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+<h1>Analytics</h1>
+{% include 'components/chart.html' %}
+<section class="panel"><h2>Project progress</h2>
+{% for p in projects %}<a href="/projects/{{p.id}}">{{p.name}}</a>{{ui.meter(tasks|selectattr('project_id','equalto',p.id)|list)}}{% else %}No projects yet.{% endfor %}</section>
+{% endblock %}

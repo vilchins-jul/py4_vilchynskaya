@@ -1,0 +1,40 @@
+.panel{padding:var(--l);background:var(--paper);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:var(--m);min-width:0}
+button,.button,nav a,input,select,textarea{font:inherit;border-radius:var(--corner);padding:var(--s) var(--m);max-width:100%}
+button,.button{border:none;background:var(--accent);color:var(--paper);cursor:pointer;font-weight:600}
+button:hover,.button:hover{filter:brightness(.92)}
+nav a,.quiet{color:var(--muted);background:transparent}
+nav a:hover,[aria-current]{background:var(--tint);color:var(--accent)}
+input,select,textarea{border:var(--border);background:var(--paper);color:inherit;min-width:0}
+label{font-weight:600;min-width:0}
+label :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin-top:var(--xs)}
+.badge{font-size:var(--small);padding:var(--xs) var(--s);border-radius:var(--radius);background:var(--gray);color:var(--muted)}
+.done,.completed{color:var(--green);background:var(--mint);stroke:var(--done)}
+.active,.in_progress{color:var(--accent);background:var(--tint);stroke:var(--working)}
+.todo{stroke:var(--todo)}
+.late,[role=alert]{color:var(--red)}
+.danger{background:var(--red)}
+progress{flex:1;min-width:0;height:var(--bar);accent-color:var(--accent);margin:var(--l) 0}
+.panel{box-shadow:none;border:0;margin-bottom:var(--gap);padding:clamp(1rem,1.55vw,1.65rem)}
+button,.button{border-radius:var(--pill);display:inline-flex;align-items:center;justify-content:center;gap:var(--xs);padding:.78rem 1.2rem;font-size:var(--small)}
+.button:hover,button:hover{background:var(--mint);color:var(--ink);text-decoration:none;filter:none}
+.outline{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.danger:hover{background:var(--red);color:white}
+.done,.completed{background:#d9f9da}
+.badge{white-space:nowrap;font-size:.74rem;font-weight:650}
+input,textarea,select{font-weight:500}
+progress{accent-color:var(--ink)}
+form.stack:not(.account){max-width:47rem}
+
+.back {
+  display:inline-flex;
+  align-items:center;
+  gap:var(--xs);
+  padding:var(--xs) var(--s);
+  margin-bottom:var(--m);
+  background:var(--paper);
+  border:var(--border);
+  border-radius:var(--pill);
+  font-size:var(--small);
+}
+.back:hover {background:var(--mint);text-decoration:none}
+.back .icon {width:var(--m)}

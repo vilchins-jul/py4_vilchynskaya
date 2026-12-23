@@ -1,0 +1,17 @@
+<section class="panel chart"><h2>Task progress</h2>
+<svg viewBox="0 0 240 132" class="gauge" role="img" aria-label="{{progress(tasks)}}% completed">
+<defs>
+<pattern id="stripes" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.5"/></pattern>
+<path id="arc" d="M18 116a102 102 0 0 1 204 0" pathLength="100"/>
+</defs>
+<g fill="none" stroke-width="28" stroke-linecap="round">
+<use href="#arc" stroke="url(#stripes)"/>
+{% if tasks and counts['in_progress'] %}
+<use href="#arc" class="running" stroke-dasharray="{{100*(counts['done']+counts['in_progress'])/tasks|length}} 100"/>
+{% endif %}
+{% if counts['done'] %}<use href="#arc" class="complete" stroke-dasharray="{{100*counts['done']/tasks|length}} 100"/>{% endif %}
+</g>
+<text x="120" y="103" text-anchor="middle">{{progress(tasks)}}%</text>
+<text x="120" y="121" text-anchor="middle" class="caption">Completed</text>
+</svg>
+<div class="legend">{% for status in ['done','in_progress','todo'] %}<span><i class="{{status}}"></i>{{status|replace('_',' ')|capitalize}} {{counts[status]}}</span>{% endfor %}</div></section>

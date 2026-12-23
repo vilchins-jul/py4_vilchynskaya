@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+<header><div><h1>Dashboard</h1><p>Keep track of your projects, tasks and deadlines.</p></div>
+<div class="row"><a class="button" href="/projects/form/new">{{icon('plus')}} New project</a><a class="button outline" href="/tasks/form/new">{{icon('plus')}} New task</a></div></header>
+<div class="stats">
+{% for path,label,value,note in [
+('projects','Active projects',projects|selectattr('status','equalto','active')|list|length,projects|length ~ ' projects in total'),
+('tasks','Total tasks',tasks|length,counts['in_progress'] ~ ' in progress'),
+('tasks?status=done','Completed',counts['done'],progress(tasks) ~ '% of all tasks'),
+('clients','Clients',clients|length,'View directory')] %}
+<a class="panel" href="/{{path}}"><div>{{label}}<span>{{icon('arrow')}}</span></div><b>{{value}}</b><small>{{note}}</small></a>
+{% endfor %}</div>
+<div class="board">
+<div>
+<section class="panel"><div class="split"><h2>Upcoming deadlines</h2><a href="/tasks">All tasks {{icon('arrow')}}</a></div>{{ui.tasklist(upcoming)}}</section>
+<section class="panel"><h2>Overdue · {{late|length}}</h2>{{ui.tasklist(late)}}</section>
+</div>
+<div>{% include 'components/chart.html' %}
+<section class="panel"><div class="split"><h2>Projects</h2><a href="/projects">View all {{icon('arrow')}}</a></div>
+{% for p in projects[:4] %}
+<a class="project" href="/projects/{{p.id}}"><span class="avatar">{{p.name[0]|upper}}</span><div>{{p.name}}<small>{{client_names.get(p.client_id,'No client')}}</small></div>{{icon('arrow')}}</a>
+{% else %}<p>No projects yet.</p>{% endfor %}</section>
+</div></div>
+{% endblock %}

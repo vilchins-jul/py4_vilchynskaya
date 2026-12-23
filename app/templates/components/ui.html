@@ -1,0 +1,14 @@
+{% macro header(title,kind) %}
+<header><h1>{{title}}</h1><a class="button" href="/{{kind}}/form/new">+ New {{kind[:-1]}}</a></header>
+{% endmacro %}
+{% macro badge(value) %}<span class="badge {{value}}">{{value|replace('_',' ')|capitalize}}</span>{% endmacro %}
+{% macro meter(items) %}<div class="row"><progress max="100" value="{{progress(items)}}" aria-label="Progress"></progress>{{progress(items)}}%</div>{% endmacro %}
+{% macro tasklist(items) %}
+{% for t in items %}
+<article class="row task"><div><a href="/tasks/{{t.id}}/edit">{{t.title}}</a><small>{{project_names.get(t.project_id,'Independent')}} · {{t.priority|capitalize}} priority</small></div>
+{{badge(t.status)}}<time class="{{'late' if t.deadline and t.deadline<today and t.status!='done'}}">{{t.deadline.strftime("%b %d, %Y") if t.deadline else "No deadline"}}</time></article>
+{% else %}<p>No tasks here.</p>{% endfor %}
+{% endmacro %}
+{% macro options(items,selected) %}
+{% for value in items %}<option value="{{value}}" {% if selected==value %}selected{% endif %}>{{value|replace('_',' ')|capitalize}}</option>{% endfor %}
+{% endmacro %}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_name|default('Account')|title }} · DesignFlow</title>
+<link rel="icon" href="/static/images/logo.svg?v=4">
+{% for sheet in ['tokens','base','layout','components','pages'] %}<link rel="stylesheet" href="/static/css/{{sheet}}.css?v=7">{% endfor %}
+<script src="/static/js/forms.js?v=4" defer></script></head>
+{% from 'components/icon.html' import icon %}
+<body class="{{'workspace' if user else 'guest'}}">
+{% if user %}
+<aside>
+<strong><img src="/static/images/logo.svg?v=4" alt=""> DesignFlow</strong>
+<small>Menu</small>
+<nav>{% for path,label in [('dashboard','Dashboard'),('tasks','My tasks'),('projects','Projects'),('clients','Clients'),('analytics','Analytics')] %}
+<a href="/{{path if path!='dashboard' else ''}}" {% if path==page_name %}aria-current="page"{% endif %}>{{icon(path)}}{{label}}</a>{% endfor %}</nav>
+<small>General</small>
+<a href="/docs">{{icon('docs')}} API docs</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="quiet">{{icon('logout')}} Sign out</button></form>
+<div class="art" aria-hidden="true"></div>
+</aside>
+{% endif %}
+<main>
+{% if user %}
+<div class="top">
+<form role="search" action="/tasks">{{icon('search')}}<input type="search" aria-label="Search all tasks" placeholder="Search tasks" name="q" data-search><kbd>⌘ K</kbd></form>
+<span class="date">{{icon('calendar')}} {{today.strftime('%b %d, %Y')}}</span>
+<div class="profile"><span class="avatar">{{user.username[0]|upper}}</span><div>{{user.username}}<small>Personal workspace</small></div></div>
+</div>
+{% endif %}
+<div class="surface">
+{% if user and page_name != 'dashboard' %}
+<a class="back" data-back href="{{'/' ~ page_name if request.url.path.count('/') > 1 else '/'}}">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back
+</a>
+{% endif %}
+{% block content %}{% endblock %}</div>
+</main></body></html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+{{ui.header('My tasks','tasks')}}
+{% set filters=request.query_params %}
+<form class="row filters"><input aria-label="Search tasks" name="q" placeholder="Search tasks" value="{{filters.get('q','')}}">
+<select aria-label="Status" name="status"><option value="">All statuses</option>{{ui.options(statuses,filters.get('status'))}}</select>
+<select aria-label="Priority" name="priority"><option value="">All priorities</option>{{ui.options(['low','medium','high'],filters.get('priority'))}}</select>
+<select aria-label="Project" name="project_id"><option value="">All projects</option>
+{% for p in projects %}<option value="{{p.id}}" {% if filters.get('project_id')==p.id|string %}selected{% endif %}>{{p.name}}</option>{% endfor %}</select>
+<button>Apply</button><a href="/tasks">Reset</a></form>
+<section class="panel">{{ui.tasklist(tasks)}}</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% import 'components/ui.html' as ui with context %}
+{% block content %}
+{{ui.header('Clients','clients')}}
+<div class="grid">
+  {% for c in clients %}
+  {% set linked = projects|selectattr('client_id','equalto',c.id)|list %}
+  <article class="panel client-card">
+    <div class="client-head">
+      <span class="avatar" aria-hidden="true">{{c.name[0]|upper}}</span>
+      <h2>{{c.name}}</h2>
+      <a class="edit-link" href="/clients/{{c.id}}/edit" aria-label="Edit client {{c.name}}">Edit client</a>
+    </div>
+    <dl>
+      <dt>Company</dt><dd>{{c.company or 'Independent'}}</dd>
+      <dt>Email</dt><dd>{% if c.email %}<a href="mailto:{{c.email}}">{{c.email}}</a>{% else %}No email{% endif %}</dd>
+    </dl>
+    <section class="client-projects">
+      <h3>Projects <span>{{linked|length}}</span></h3>
+      {% for p in linked %}
+      <a href="/projects/{{p.id}}">{{icon('projects')}}<span>{{p.name}}</span>{{icon('arrow')}}</a>
+      {% else %}
+      <small>No projects yet</small>
+      {% endfor %}
+    </section>
+  </article>
+  {% else %}<p>No clients yet.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+{% set kind=page_name %}{% set task=kind=='tasks' %}
+<h1>{{'Edit' if key else 'New'}} {{kind[:-1]}}</h1>
+<form class="panel stack" method="post" action="/{{kind}}/save{{'?id='~key if key else ''}}">
+<input type="hidden" name="csrf" value="{{csrf}}">
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+<label>{{'Title' if task else 'Name'}}<input required maxlength="120" name="{{'title' if task else 'name'}}" value="{{values.title if task else values.name}}"></label>
+{% if kind=='clients' %}
+<label>Company<input name="company" value="{{values.company or ''}}"></label><label>Email<input type="email" name="email" value="{{values.email or ''}}"></label>
+{% else %}
+<label>Description<textarea rows="4" name="description">{{values.description}}</textarea></label>
+<label>{{'Project' if task else 'Client'}}<select name="{{'project_id' if task else 'client_id'}}"><option value="">None</option>
+{% for parent in (projects if task else clients) %}<option value="{{parent.id}}" {% if parent.id|string==(values.project_id if task else values.client_id)|string %}selected{% endif %}>{{parent.name}}</option>{% endfor %}</select></label>
+<label>Status<select name="status">{{ui.options(statuses if task else ['planned','active','completed'],values.status)}}</select></label>
+{% if task %}<label>Priority<select name="priority">{{ui.options(['low','medium','high'],values.priority)}}</select></label>{% endif %}
+<label>Deadline<input type="date" name="deadline" value="{{values.deadline or ''}}"></label>
+{% endif %}
+<div class="row"><button>Save {{kind[:-1]}}</button><a href="/{{kind}}">Cancel</a></div></form>
+{% if key %}<form method="post" action="/{{kind}}/{{key}}/delete" class="row" data-delete>
+<input type="hidden" name="csrf" value="{{csrf}}">
+{% if kind=='projects' %}<label><input type="checkbox" name="confirm" value="yes" required> Delete all tasks in this project too</label>{% endif %}
+<button class="danger">Delete {{kind[:-1]}}</button></form>{% endif %}
+{% endblock %}

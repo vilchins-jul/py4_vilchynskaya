@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+{{ui.header('Projects','projects')}}
+<form class="row filters"><input aria-label="Search projects" name="q" placeholder="Project name" value="{{request.query_params.get('q','')}}"><button>Search</button><a href="/projects">Reset</a></form>
+<div class="grid">{% for p in projects %}<article class="panel project-card">{{ui.badge(p.status)}}
+<h2><a href="/projects/{{p.id}}">{{p.name}}</a></h2>
+<p>{{client_names.get(p.client_id,'No client')}} · {{p.deadline or 'No deadline'}}</p>
+{{ui.meter(tasks|selectattr('project_id','equalto',p.id)|list)}}
+<a class="edit-link" href="/projects/{{p.id}}/edit">Edit project</a></article>{% else %}<p>No projects found.</p>{% endfor %}</div>
+{% endblock %}

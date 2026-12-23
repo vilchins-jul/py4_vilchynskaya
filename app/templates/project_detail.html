@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% import 'components/ui.html' as ui with context %}{% block content %}
+<header><h1>{{project.name}}</h1><a class="button" href="/tasks/form/new?project_id={{project.id}}">+ New task</a></header>
+<section class="panel"><div class="project-actions">{{ui.badge(project.status)}} <a class="edit-link" href="/projects/{{project.id}}/edit">Edit project</a></div>
+<p>{{project.description}}</p>{{client_names.get(project.client_id,'No client')}} · {{project.deadline or 'No deadline'}}
+{% set items=tasks|selectattr('project_id','equalto',project.id)|list %}{{ui.meter(items)}}</section>
+{% for status in statuses %}<section class="panel"><h2>{{status|replace('_',' ')|title}}</h2>{{ui.tasklist(items|selectattr('status','equalto',status))}}</section>{% endfor %}
+{% endblock %}

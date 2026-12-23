@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post" class="panel account stack">
+<strong><img src="/static/images/logo.svg" alt=""> DesignFlow</strong>
+<h1>{{'Create account' if register else 'Welcome back'}}</h1>
+<input type="hidden" name="csrf" value="{{csrf}}">
+{% if error %}<p role="alert">{{dict(taken='Username already taken.',invalid='Wrong username or password.',format='Check username and password length.')[error]}}</p>{% endif %}
+<label>Username<input name="username" required value="{{username}}" autocomplete="username"></label>
+<small>3–40 letters, numbers, dots, underscores or hyphens</small>
+<label>Password<input type="password" name="password" required autocomplete="{{'new' if register else 'current'}}-password"></label>
+<small>8–128 characters · Use a demo password only.</small>
+<button>{{'Register' if register else 'Sign in'}}</button>
+<a href="{{'/login' if register else '/register'}}">{{'Already registered? Sign in' if register else 'Create an account'}}</a></form>
+{% endblock %}
