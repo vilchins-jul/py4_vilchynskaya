@@ -6,8 +6,8 @@
 **Тема** — трекер задач для фриланс-дизайнеров  
 **Уровень:** отлично
 **Целевой уровень** — отлично  
-**Приложение** — [http://127.0.0.1:8000 (локально)  ](https://designflow-vilchynskaya.onrender.com/)
-**Репозиторий** — [py4_vilchynskaya (GitHub)](https://github.com/vilchins-jul/py4_vilchynskaya)
+**Приложение** — https://designflow-vilchynskaya.onrender.com/
+**Репозиторий** — https://github.com/vilchins-jul/py4_vilchynskaya
 
 ## Запуск на своём компьютере
 
