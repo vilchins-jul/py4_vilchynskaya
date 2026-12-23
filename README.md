@@ -1,12 +1,12 @@
 # Курс «Python в промышленном окружении»
 ## Лабораторная работа № 4 · DesignFlow
 
-**Автор** — Юлия Вильчинская
-**Группа** — КМиСА
-**Тема** — трекер задач для фриланс-дизайнеров
-**Уровень:** отлично
-**Приложение** — https://designflow-vilchynskaya.onrender.com/
-**Репозиторий** — https://github.com/vilchins-jul/py4_vilchynskaya
+**Автор** — Юлия Вильчинская<br>
+**Группа** — КМиСА<br>
+**Тема** — трекер задач для фриланс-дизайнеров<br>
+**Уровень:** отлично<br>
+**Приложение** — https://designflow-vilchynskaya.onrender.com/<br>
+**Репозиторий** — https://github.com/vilchins-jul/py4_vilchynskaya<br>
 
 ## Запуск на своём компьютере
 
